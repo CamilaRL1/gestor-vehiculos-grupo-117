@@ -3,6 +3,7 @@
 > Este proyecto sigue el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) y el versionado [Semantic Versioning](https://semver.org/lang/es/). Este documento mantiene el historial real de decisiones y evolución del proyecto.
 
 - Actualizado `frontend/README.md`: estructura real de `src/` (módulos de dominio, `shared/mensajes` y `shared/formato.ts`), scripts de pruebas E2E y aclaración de que `localStorage` solo guarda la preferencia de tema, no el token.
+
 ---
 
 ## [Unreleased]
@@ -49,6 +50,7 @@
 - Reformulada la descripción del Módulo Analítico y de Alertas en `docs/modulos.md` para alinearla con la terminología unificada.
 - Actualizada en `docs/viabilidad.md` la mitigación de latencia de consultas para reflejar los nuevos índices.
 - Reemplazadas las reglas de modo oscuro de index.css por una paleta de colores semánticos definida una sola vez (claro y oscuro), con contraste verificado según WCAG AA. Agregado un estado vacío ilustrado en la lista de vehículos.
+
 ### Removed
 - Removida la sección de arquitectura de datos (Parte 2) de `docs/arquitectura.md`; su contenido se trasladó a `docs/esquema-db.md`.
 
