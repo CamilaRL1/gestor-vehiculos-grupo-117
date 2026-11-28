@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { mensajeDeError } from '../../shared/api/errores'
 import { Alerta } from '../../shared/componentes/Alerta'
+import { IconoAuto } from '../../shared/componentes/Iconos'
 import { formatoKm } from '../../shared/formato'
 import { listarVehiculos } from './api'
 import type { Vehiculo } from './tipos'
@@ -28,12 +29,12 @@ export function ListaVehiculos() {
     }
   }, [])
 
-  if (estado.tipo === 'cargando') return <p className="text-sm text-slate-500">Cargando vehículos…</p>
+  if (estado.tipo === 'cargando') return <p className="text-sm text-texto-suave">Cargando vehículos…</p>
   if (estado.tipo === 'error') return <Alerta>{estado.mensaje}</Alerta>
 
   if (estado.vehiculos.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">
+      <div className="rounded-xl border border-dashed border-borde-fuerte bg-superficie p-6 text-center text-sm text-texto-suave">
         Todavía no cargaste ningún vehículo.
       </div>
     )
@@ -45,13 +46,16 @@ export function ListaVehiculos() {
         <li key={v.id}>
           <Link
             to={`/vehiculos/${v.id}`}
-            className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand/40 hover:shadow"
+            className="flex items-center gap-4 rounded-xl border border-borde bg-superficie p-4 shadow-sm transition hover:border-brand/40 hover:shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca"
           >
-            <span>
-              <span className="block font-medium text-slate-900">{v.alias}</span>
-              <span className="block text-sm text-slate-500">Kilometraje inicial: {formatoKm(v.kilometraje_inicial)}</span>
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-suave text-marca">
+              <IconoAuto />
             </span>
-            <span aria-hidden="true" className="text-slate-400">
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-medium text-texto">{v.alias}</span>
+              <span className="block text-sm text-texto-suave">Kilometraje inicial: {formatoKm(v.kilometraje_inicial)}</span>
+            </span>
+            <span aria-hidden="true" className="text-texto-tenue">
               ›
             </span>
           </Link>

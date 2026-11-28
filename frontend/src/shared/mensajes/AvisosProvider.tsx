@@ -14,8 +14,8 @@ interface Aviso {
 const DURACION_MS = 4000
 
 const ESTILOS: Record<Tipo, string> = {
-  exito: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-  error: 'border-red-200 bg-red-50 text-red-700',
+  exito: 'border-ok-borde bg-ok-fondo text-ok-texto',
+  error: 'border-peligro-borde bg-peligro-fondo text-peligro-texto',
 }
 
 /**

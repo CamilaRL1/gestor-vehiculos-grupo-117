@@ -43,7 +43,7 @@ export function FormularioAlias({ vehiculo, alGuardar }: { vehiculo: Vehiculo; a
   return (
     <form onSubmit={alEnviar} noValidate className="space-y-4">
       <Campo etiqueta="Alias" nombre="alias" maxLength={100} required value={alias} onChange={(e) => setAlias(e.target.value)} />
-      <p className="text-sm text-slate-500">
+      <p className="text-sm text-texto-suave">
         Kilometraje inicial: {formatoKm(vehiculo.kilometraje_inicial)}. No se puede modificar: es el punto de partida del costo por
         kilómetro.
       </p>
