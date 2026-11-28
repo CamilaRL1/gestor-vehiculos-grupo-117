@@ -10,18 +10,18 @@ interface Props extends SelectHTMLAttributes<HTMLSelectElement> {
 export function Selector({ etiqueta, nombre, ayuda, className = '', children, ...resto }: Props) {
   return (
     <div className="space-y-1">
-      <label htmlFor={nombre} className="block text-sm font-medium text-slate-700">
+      <label htmlFor={nombre} className="block text-sm font-medium text-texto-medio">
         {etiqueta}
       </label>
       <select
         id={nombre}
         name={nombre}
         {...resto}
-        className={`block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 ${className}`}
+        className={`block min-h-11 w-full rounded-lg border border-borde-fuerte bg-superficie px-3 text-base text-texto focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 ${className}`}
       >
         {children}
       </select>
-      {ayuda && <p className="text-xs text-slate-500">{ayuda}</p>}
+      {ayuda && <p className="text-xs text-texto-suave">{ayuda}</p>}
     </div>
   )
 }

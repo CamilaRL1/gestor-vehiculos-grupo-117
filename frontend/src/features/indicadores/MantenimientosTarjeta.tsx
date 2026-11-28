@@ -23,25 +23,25 @@ export function MantenimientosTarjeta({ planes }: { planes: ProximoMantenimiento
   if (planes.length === 0) {
     return (
       <TarjetaIndicador titulo="Próximos mantenimientos">
-        <p className="text-sm text-slate-500">Todavía no definiste planes de mantenimiento para este vehículo.</p>
+        <p className="text-sm text-texto-suave">Todavía no definiste planes de mantenimiento para este vehículo.</p>
       </TarjetaIndicador>
     )
   }
 
   return (
     <TarjetaIndicador titulo="Próximos mantenimientos">
-      <ul className="divide-y divide-slate-100">
+      <ul className="divide-y divide-borde-suave">
         {planes.map((plan) => {
           const insignia = INSIGNIA[plan.estado]
           return (
             <li key={plan.plan_id} className="py-3 first:pt-0 last:pb-0">
               <div className="flex items-center justify-between gap-3">
-                <span className="font-medium text-slate-900">{plan.nombre}</span>
+                <span className="font-medium text-texto">{plan.nombre}</span>
                 <Insignia tono={insignia.tono}>{insignia.texto}</Insignia>
               </div>
-              <p className="mt-1 text-sm text-slate-600">{detalle(plan)}</p>
+              <p className="mt-1 text-sm text-texto-medio">{detalle(plan)}</p>
               {plan.base === 'multiplos' && (
-                <p className="mt-0.5 text-xs text-slate-400">
+                <p className="mt-0.5 text-xs text-texto-tenue">
                   Estimado a partir de cada {formatoKm(plan.intervalo_km)}: todavía no registraste este mantenimiento.
                 </p>
               )}

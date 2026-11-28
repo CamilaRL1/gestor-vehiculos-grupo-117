@@ -2,10 +2,10 @@ import type { ReactNode } from 'react'
 import type { Tono } from './TarjetaIndicador'
 
 const ESTILOS: Record<Tono, string> = {
-  neutro: 'bg-slate-100 text-slate-700',
-  ok: 'bg-emerald-100 text-emerald-800',
-  alerta: 'bg-amber-100 text-amber-800',
-  peligro: 'bg-red-100 text-red-800',
+  neutro: 'bg-suave text-texto-medio',
+  ok: 'bg-ok-chip text-ok-texto',
+  alerta: 'bg-alerta-chip text-alerta-texto',
+  peligro: 'bg-peligro-chip text-peligro-texto',
 }
 
 export function Insignia({ tono, children }: { tono: Tono; children: ReactNode }) {

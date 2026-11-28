@@ -89,9 +89,9 @@ export function PaginaRegistro() {
           Crear cuenta
         </Boton>
       </form>
-      <p className="mt-5 text-center text-sm text-slate-600">
+      <p className="mt-5 text-center text-sm text-texto-medio">
         ¿Ya tenés cuenta?{' '}
-        <Link to="/login" className="font-medium text-brand hover:underline">
+        <Link to="/login" className="font-medium text-marca hover:underline">
           Ingresá
         </Link>
       </p>

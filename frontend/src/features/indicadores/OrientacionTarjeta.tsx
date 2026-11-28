@@ -14,14 +14,14 @@ export function OrientacionTarjeta({ datos }: { datos: Orientacion }) {
 
   return (
     <TarjetaIndicador titulo="¿Reparar o reemplazar?" tono={tono}>
-      <p className="text-lg font-semibold text-slate-900">{titulo}</p>
-      <p className="mt-1 text-sm text-slate-700">{datos.mensaje}</p>
+      <p className="text-lg font-semibold text-texto">{titulo}</p>
+      <p className="mt-1 text-sm text-texto-medio">{datos.mensaje}</p>
 
       {datos.senales.length > 0 && (
         <ul className="mt-3 space-y-1.5">
           {datos.senales.map((senal) => (
-            <li key={senal.codigo} className="flex gap-2 text-sm text-slate-700">
-              <span aria-hidden="true" className={senal.cumplida ? 'text-red-600' : 'text-emerald-600'}>
+            <li key={senal.codigo} className="flex gap-2 text-sm text-texto-medio">
+              <span aria-hidden="true" className={senal.cumplida ? 'text-peligro-texto' : 'text-ok-texto'}>
                 {senal.cumplida ? '●' : '○'}
               </span>
               <span>
@@ -33,7 +33,7 @@ export function OrientacionTarjeta({ datos }: { datos: Orientacion }) {
         </ul>
       )}
 
-      <p className="mt-3 text-xs text-slate-500">{datos.aviso}</p>
+      <p className="mt-3 text-xs text-texto-suave">{datos.aviso}</p>
     </TarjetaIndicador>
   )
 }

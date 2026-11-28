@@ -45,7 +45,7 @@ export function DialogoConfirmacion({ abierto, idSolicitud, alResponder, ...cont
       aria-describedby={idMensaje}
       onCancel={alCancelar}
       onClick={alHacerClic}
-      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-900/50"
+      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-superficie p-0 text-texto shadow-xl backdrop:bg-slate-900/50"
     >
       <ContenidoDialogo key={idSolicitud} {...contenido} idTitulo={idTitulo} idMensaje={idMensaje} alResponder={alResponder} />
     </dialog>
@@ -78,21 +78,21 @@ function ContenidoDialogo({
     if (habilitado) alResponder(true)
   }
 
-  const estiloConfirmar = peligro ? 'bg-red-600 text-white hover:bg-red-700' : 'bg-brand text-white hover:bg-brand/90'
+  const estiloConfirmar = peligro ? 'bg-peligro-solido text-white hover:bg-peligro-solido-hover' : 'bg-brand text-white hover:bg-brand/90'
 
   return (
     <form onSubmit={alEnviar} className="p-6">
       <h2 id={idTitulo} className="text-lg font-semibold">
         {titulo}
       </h2>
-      <p id={idMensaje} className="mt-2 text-sm text-slate-600">
+      <p id={idMensaje} className="mt-2 text-sm text-texto-medio">
         {mensaje}
       </p>
 
       {escribir !== undefined && (
         <div className="mt-4 space-y-1">
-          <label htmlFor={idCampo} className="block text-sm font-medium text-slate-700">
-            Para confirmar, escribí <span className="font-semibold text-slate-900">{escribir}</span>
+          <label htmlFor={idCampo} className="block text-sm font-medium text-texto-medio">
+            Para confirmar, escribí <span className="font-semibold text-texto">{escribir}</span>
           </label>
           <input
             id={idCampo}
@@ -101,7 +101,7 @@ function ContenidoDialogo({
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
-            className="block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+            className="block min-h-11 w-full rounded-lg border border-borde-fuerte bg-superficie px-3 text-base text-texto focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           />
         </div>
       )}
@@ -112,7 +112,7 @@ function ContenidoDialogo({
         <button
           type="button"
           onClick={() => alResponder(false)}
-          className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg border border-borde-fuerte bg-superficie px-4 text-sm font-medium text-texto-medio transition hover:bg-fondo"
         >
           Cancelar
         </button>

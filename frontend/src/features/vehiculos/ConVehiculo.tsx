@@ -25,7 +25,7 @@ export function ConVehiculo({ id, children }: { id: string; children: (vehiculo:
     }
   }, [id])
 
-  if (estado.tipo === 'cargando') return <p className="text-sm text-slate-500">Cargando vehículo…</p>
+  if (estado.tipo === 'cargando') return <p className="text-sm text-texto-suave">Cargando vehículo…</p>
   if (estado.tipo === 'error') return <Alerta>{estado.mensaje}</Alerta>
   return <>{children(estado.vehiculo)}</>
 }

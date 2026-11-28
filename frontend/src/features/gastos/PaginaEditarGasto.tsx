@@ -29,7 +29,7 @@ function ContenidoEditarGasto({ gastoId }: { gastoId: string }) {
     }
   }, [gastoId])
 
-  if (estado.tipo === 'cargando') return <p className="text-sm text-slate-500">Cargando gasto…</p>
+  if (estado.tipo === 'cargando') return <p className="text-sm text-texto-suave">Cargando gasto…</p>
   if (estado.tipo === 'error') return <Alerta>{estado.mensaje}</Alerta>
 
   const { gasto } = estado

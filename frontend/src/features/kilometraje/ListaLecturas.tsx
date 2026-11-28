@@ -65,12 +65,12 @@ export function ListaLecturas({ vehiculoId, alCambiar }: Props) {
     }
   }
 
-  if (estado.tipo === 'cargando') return <p className="text-sm text-slate-500">Cargando lecturas…</p>
+  if (estado.tipo === 'cargando') return <p className="text-sm text-texto-suave">Cargando lecturas…</p>
   if (estado.tipo === 'error') return <Alerta>{estado.mensaje}</Alerta>
 
   if (estado.lecturas.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">
+      <div className="rounded-xl border border-dashed border-borde-fuerte bg-superficie p-6 text-center text-sm text-texto-suave">
         Todavía no cargaste lecturas de kilometraje. Sin ellas no se puede calcular el costo por kilómetro.
       </div>
     )
@@ -80,19 +80,19 @@ export function ListaLecturas({ vehiculoId, alCambiar }: Props) {
 
   return (
     <div className="space-y-3">
-      <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white shadow-sm">
+      <ul className="divide-y divide-borde-suave rounded-xl border border-borde bg-superficie shadow-sm">
         {visibles.map((lectura, posicion) => (
           <li key={lectura.id} className="p-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="font-semibold text-slate-900">{formatoKm(lectura.kilometraje)}</p>
-                <p className="text-sm text-slate-500">{formatoFecha(lectura.fecha)}</p>
+                <p className="font-semibold text-texto">{formatoKm(lectura.kilometraje)}</p>
+                <p className="text-sm text-texto-suave">{formatoFecha(lectura.fecha)}</p>
               </div>
               {/* La lista viene de la más reciente a la más antigua: la primera es el kilometraje actual */}
               {posicion === 0 && <Insignia tono="ok">Actual</Insignia>}
             </div>
             <div className="mt-2 flex gap-4 text-sm">
-              <Link to={`/kilometraje/${lectura.id}/editar`} className="inline-flex items-center gap-1.5 font-medium text-brand hover:underline">
+              <Link to={`/kilometraje/${lectura.id}/editar`} className="inline-flex items-center gap-1.5 font-medium text-marca hover:underline">
                 <IconoLapiz />
                 Editar
               </Link>
@@ -100,7 +100,7 @@ export function ListaLecturas({ vehiculoId, alCambiar }: Props) {
                 type="button"
                 onClick={() => void eliminar(lectura)}
                 disabled={eliminando === lectura.id}
-                className="inline-flex items-center gap-1.5 font-medium text-red-600 hover:underline disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 font-medium text-peligro-texto hover:underline disabled:opacity-50"
               >
                 <IconoEliminar />
                 {eliminando === lectura.id ? 'Eliminando…' : 'Eliminar'}
@@ -111,7 +111,7 @@ export function ListaLecturas({ vehiculoId, alCambiar }: Props) {
       </ul>
 
       {!mostrarTodas && estado.lecturas.length > CANTIDAD_INICIAL && (
-        <button type="button" onClick={() => setMostrarTodas(true)} className="text-sm font-medium text-brand hover:underline">
+        <button type="button" onClick={() => setMostrarTodas(true)} className="text-sm font-medium text-marca hover:underline">
           Ver todas ({estado.lecturas.length})
         </button>
       )}

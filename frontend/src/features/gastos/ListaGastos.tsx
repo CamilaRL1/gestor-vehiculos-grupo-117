@@ -69,12 +69,12 @@ export function ListaGastos({ vehiculoId, alCambiar }: Props) {
     }
   }
 
-  if (estado.tipo === 'cargando') return <p className="text-sm text-slate-500">Cargando gastos…</p>
+  if (estado.tipo === 'cargando') return <p className="text-sm text-texto-suave">Cargando gastos…</p>
   if (estado.tipo === 'error') return <Alerta>{estado.mensaje}</Alerta>
 
   if (estado.gastos.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">
+      <div className="rounded-xl border border-dashed border-borde-fuerte bg-superficie p-6 text-center text-sm text-texto-suave">
         Todavía no cargaste gastos para este vehículo.
       </div>
     )
@@ -85,19 +85,19 @@ export function ListaGastos({ vehiculoId, alCambiar }: Props) {
 
   return (
     <div className="space-y-3">
-      <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:divide-slate-700">
+      <ul className="divide-y divide-borde-suave rounded-xl border border-borde bg-superficie shadow-sm">
         {visibles.map((gasto) => (
           <li key={gasto.id} className="p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="font-medium text-slate-900 dark:text-slate-100">{nombres.get(gasto.categoria_id) ?? 'Sin categoría'}</p>
-                <p className="text-sm text-slate-500 dark:text-slate-300">{formatoFecha(gasto.fecha)}</p>
-                {gasto.descripcion && <p className="mt-1 wrap-break-word text-sm text-slate-600 dark:text-slate-300">{gasto.descripcion}</p>}
+                <p className="font-medium text-texto">{nombres.get(gasto.categoria_id) ?? 'Sin categoría'}</p>
+                <p className="text-sm text-texto-suave">{formatoFecha(gasto.fecha)}</p>
+                {gasto.descripcion && <p className="mt-1 wrap-break-word text-sm text-texto-medio">{gasto.descripcion}</p>}
               </div>
-              <p className="shrink-0 font-semibold text-slate-900 dark:text-slate-50">{formatoMoneda(gasto.monto)}</p>
+              <p className="shrink-0 font-semibold text-texto">{formatoMoneda(gasto.monto)}</p>
             </div>
             <div className="mt-2 flex gap-4 text-sm">
-              <Link to={`/gastos/${gasto.id}/editar`} className="inline-flex items-center gap-1.5 font-medium text-brand hover:underline dark:text-blue-300">
+              <Link to={`/gastos/${gasto.id}/editar`} className="inline-flex items-center gap-1.5 font-medium text-marca hover:underline">
                 <IconoLapiz />
                 Editar
               </Link>
@@ -105,7 +105,7 @@ export function ListaGastos({ vehiculoId, alCambiar }: Props) {
                 type="button"
                 onClick={() => void eliminar(gasto)}
                 disabled={eliminando === gasto.id}
-                className="inline-flex items-center gap-1.5 font-medium text-red-600 hover:underline disabled:opacity-50 dark:text-red-300"
+                className="inline-flex items-center gap-1.5 font-medium text-peligro-texto hover:underline disabled:opacity-50"
               >
                 <IconoEliminar />
                 {eliminando === gasto.id ? 'Eliminando…' : 'Eliminar'}
@@ -119,7 +119,7 @@ export function ListaGastos({ vehiculoId, alCambiar }: Props) {
         <button
           type="button"
           onClick={() => setMostrarTodos(true)}
-          className="text-sm font-medium text-brand hover:underline"
+          className="text-sm font-medium text-marca hover:underline"
         >
           Ver todos ({estado.gastos.length})
         </button>
