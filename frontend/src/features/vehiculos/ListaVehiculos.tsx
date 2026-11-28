@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { mensajeDeError } from '../../shared/api/errores'
 import { Alerta } from '../../shared/componentes/Alerta'
+import { BotonEnlace } from '../../shared/componentes/BotonEnlace'
 import { IconoAuto } from '../../shared/componentes/Iconos'
 import { formatoKm } from '../../shared/formato'
 import { listarVehiculos } from './api'
@@ -34,8 +35,17 @@ export function ListaVehiculos() {
 
   if (estado.vehiculos.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-borde-fuerte bg-superficie p-6 text-center text-sm text-texto-suave">
-        Todavía no cargaste ningún vehículo.
+      <div className="flex flex-col items-center rounded-2xl border border-dashed border-borde-fuerte bg-superficie px-6 py-12 text-center">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-suave text-marca">
+          <IconoAuto className="h-8 w-8" />
+        </span>
+        <h2 className="mt-5 text-lg font-semibold text-texto">Todavía no tenés vehículos</h2>
+        <p className="mt-1 max-w-sm text-sm text-texto-suave">
+          Agregá el primero para registrar gastos y ver cuánto te cuesta cada kilómetro.
+        </p>
+        <BotonEnlace to="/vehiculos/nuevo" className="mt-6">
+          Agregar mi primer vehículo
+        </BotonEnlace>
       </div>
     )
   }
