@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Outlet } from 'react-router-dom'
 import { Boton } from '../shared/componentes/Boton'
 import { useAuth } from '../features/usuarios/useAuth'
-import { IconoLuna, IconoSol } from '../shared/componentes/Iconos'
+import { IconoAuto, IconoLuna, IconoSol } from '../shared/componentes/Iconos'
 
 export function Layout() {
   const { usuario, cerrarSesion } = useAuth()
@@ -18,9 +18,10 @@ export function Layout() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <header className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <header className="sticky top-0 z-10 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3 lg:max-w-5xl">
-          <Link to="/" className="text-lg font-semibold text-brand dark:text-blue-300">
+          <Link to="/" className="inline-flex items-center gap-2 text-lg font-semibold text-brand dark:text-blue-300">
+            <IconoAuto />
             Gestor de Vehículos
           </Link>
           <div className="flex items-center gap-3">
