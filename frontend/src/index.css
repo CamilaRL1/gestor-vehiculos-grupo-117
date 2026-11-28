@@ -2,54 +2,133 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --color-brand: #071a35;
-  --font-sans: "Lexend Variable", ui-sans-serif, system-ui, sans-serif;
+/*
+ * Colores del tema. Se definen UNA sola vez, para claro y para oscuro, como variables CSS.
+ * Los componentes usan solo nombres semánticos (bg-superficie, text-texto-suave, border-borde...):
+ * al cambiar de tema cambian las variables y no hace falta escribir variantes `dark:` ni reglas aparte.
+ *
+ * Para agregar un color: definirlo en :root y en .dark, y publicarlo en @theme inline.
+ */
+:root {
+  --fondo: #f3f5f9;
+  --superficie: #ffffff;
+  --suave: #e9edf4;
+  --pista: #d5dce8;
+  --borde-suave: #e6eaf1;
+  --borde: #d5dce8;
+  --borde-fuerte: #8793a8;
+  --texto: #0e1b33;
+  --texto-medio: #2f3e58;
+  --texto-suave: #515f78;
+  --texto-tenue: #5f6e88;
+  --marca: #0b2b57;
+  --primario: #071a35;
+  --hero: #071a35;
+  --hero-borde: #071a35;
+  --barra-fija: #4a5a75;
+  --barra: #071a35;
+  --ok-fondo: #ebf6f0;
+  --ok-chip: #d3ede0;
+  --ok-borde: #b6dcc8;
+  --ok-texto: #145f3c;
+  --ok-barra: #1e8a5a;
+  --alerta-fondo: #fbf3e1;
+  --alerta-chip: #f5e4b8;
+  --alerta-borde: #e5cc8e;
+  --alerta-texto: #7a4b0a;
+  --alerta-barra: #b77a12;
+  --peligro-fondo: #fbecec;
+  --peligro-chip: #f6d4d4;
+  --peligro-borde: #e7b4b4;
+  --peligro-texto: #9b1c1c;
+  --peligro-barra: #c43c3c;
+  --peligro-solido: #b42323;
+  --peligro-solido-hover: #931c1c;
 }
 
 .dark {
   color-scheme: dark;
+  --fondo: #0a1322;
+  --superficie: #111d33;
+  --suave: #192741;
+  --pista: #27385a;
+  --borde-suave: #192741;
+  --borde: #253555;
+  --borde-fuerte: #5b6e92;
+  --texto: #e9eef7;
+  --texto-medio: #c8d2e2;
+  --texto-suave: #a1afc7;
+  --texto-tenue: #8997b2;
+  --marca: #9db9ec;
+  --primario: #2f5fb5;
+  --hero: #14305a;
+  --hero-borde: #2b4a7b;
+  --barra-fija: #6f82a5;
+  --barra: #6e9be8;
+  --ok-fondo: #0f2a22;
+  --ok-chip: #163d31;
+  --ok-borde: #1f5c45;
+  --ok-texto: #7fe0b5;
+  --ok-barra: #34c38a;
+  --alerta-fondo: #2a2312;
+  --alerta-chip: #3d3217;
+  --alerta-borde: #6b5316;
+  --alerta-texto: #f0cb78;
+  --alerta-barra: #e0a93b;
+  --peligro-fondo: #2e1618;
+  --peligro-chip: #45202a;
+  --peligro-borde: #7a2b30;
+  --peligro-texto: #f5a3a3;
+  --peligro-barra: #f06b6b;
+  --peligro-solido: #c23a3a;
+  --peligro-solido-hover: #d44848;
 }
 
-.dark body,
-.dark .bg-slate-50 {
-  background-color: #0f172a;
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-suave: var(--suave);
+  --color-pista: var(--pista);
+  --color-borde-suave: var(--borde-suave);
+  --color-borde: var(--borde);
+  --color-borde-fuerte: var(--borde-fuerte);
+  --color-texto: var(--texto);
+  --color-texto-medio: var(--texto-medio);
+  --color-texto-suave: var(--texto-suave);
+  --color-texto-tenue: var(--texto-tenue);
+  --color-marca: var(--marca);
+  --color-hero: var(--hero);
+  --color-hero-borde: var(--hero-borde);
+  --color-barra-fija: var(--barra-fija);
+  --color-barra: var(--barra);
+  --color-ok-fondo: var(--ok-fondo);
+  --color-ok-chip: var(--ok-chip);
+  --color-ok-borde: var(--ok-borde);
+  --color-ok-texto: var(--ok-texto);
+  --color-ok-barra: var(--ok-barra);
+  --color-alerta-fondo: var(--alerta-fondo);
+  --color-alerta-chip: var(--alerta-chip);
+  --color-alerta-borde: var(--alerta-borde);
+  --color-alerta-texto: var(--alerta-texto);
+  --color-alerta-barra: var(--alerta-barra);
+  --color-peligro-fondo: var(--peligro-fondo);
+  --color-peligro-chip: var(--peligro-chip);
+  --color-peligro-borde: var(--peligro-borde);
+  --color-peligro-texto: var(--peligro-texto);
+  --color-peligro-barra: var(--peligro-barra);
+  --color-peligro-solido: var(--peligro-solido);
+  --color-peligro-solido-hover: var(--peligro-solido-hover);
+  /* "brand" es el color de relleno principal (botones, barras): azul marino en claro, azul más vivo en oscuro */
+  --color-brand: var(--primario);
 }
 
-.dark .bg-white,
-.dark input,
-.dark select,
-.dark dialog {
-  background-color: #111827;
-  color: #f1f5f9;
+@theme {
+  --font-sans: "Lexend Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
-.dark .border-slate-200,
-.dark .border-slate-300,
-.dark .divide-slate-100 > :not(:last-child),
-.dark .divide-slate-200 > :not(:last-child) {
-  border-color: #334155;
-}
-
-.dark .text-slate-900,
-.dark .text-slate-800,
-.dark .text-slate-700,
-.dark .text-slate-600 {
-  color: #e2e8f0;
-}
-
-.dark .text-slate-500,
-.dark .text-slate-400 {
-  color: #94a3b8;
-}
-
-.dark .bg-slate-100,
-.dark .bg-slate-50 {
-  background-color: #1e293b;
-}
-
-.dark .bg-red-50,
-.dark .bg-amber-50,
-.dark .bg-emerald-50 {
-  background-color: #1e293b;
+@layer base {
+  body {
+    background-color: var(--fondo);
+    color: var(--texto);
+  }
 }
