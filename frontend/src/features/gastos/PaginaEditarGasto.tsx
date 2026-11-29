@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { NoEncontrada } from '../../app/NoEncontrada'
 import { mensajeDeError } from '../../shared/api/errores'
 import { Alerta } from '../../shared/componentes/Alerta'
+import { IconoMoneda } from '../../shared/componentes/Iconos'
 import { PaginaFormulario } from '../../shared/componentes/PaginaFormulario'
 import { ConVehiculo } from '../vehiculos/ConVehiculo'
 import { obtenerGasto } from './api'
@@ -37,7 +38,7 @@ function ContenidoEditarGasto({ gastoId }: { gastoId: string }) {
   return (
     <ConVehiculo key={gasto.vehiculo_id} id={gasto.vehiculo_id}>
       {(vehiculo) => (
-        <PaginaFormulario volverA={volver} textoVolver={vehiculo.alias} titulo="Editar gasto" subtitulo={vehiculo.alias}>
+        <PaginaFormulario ancho icono={<IconoMoneda />} volverA={volver} textoVolver={vehiculo.alias} titulo="Editar gasto" subtitulo={vehiculo.alias}>
           <FormularioGasto vehiculo={vehiculo} gasto={gasto} alGuardar={() => navigate(volver)} />
         </PaginaFormulario>
       )}

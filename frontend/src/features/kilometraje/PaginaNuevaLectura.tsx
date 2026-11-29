@@ -1,5 +1,6 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { NoEncontrada } from '../../app/NoEncontrada'
+import { IconoVelocimetro } from '../../shared/componentes/Iconos'
 import { PaginaFormulario } from '../../shared/componentes/PaginaFormulario'
 import { ConVehiculo } from '../vehiculos/ConVehiculo'
 import { FormularioLectura } from './FormularioLectura'
@@ -11,7 +12,7 @@ function ContenidoNuevaLectura({ id }: { id: string }) {
   return (
     <ConVehiculo id={id}>
       {(vehiculo) => (
-        <PaginaFormulario volverA={volver} textoVolver={vehiculo.alias} titulo="Cargar kilometraje" subtitulo={vehiculo.alias}>
+        <PaginaFormulario ancho icono={<IconoVelocimetro />} volverA={volver} textoVolver={vehiculo.alias} titulo="Cargar kilometraje" subtitulo={vehiculo.alias}>
           <FormularioLectura vehiculo={vehiculo} alGuardar={() => navigate(volver)} />
         </PaginaFormulario>
       )}

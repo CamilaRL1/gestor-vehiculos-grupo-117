@@ -53,7 +53,7 @@
 - Rediseñado el detalle del vehículo (encabezado destacado, filas y acciones con resaltado) y agregadas animaciones suaves en los botones, desactivadas si el sistema pide reducir el movimiento.
 - Rediseñada la pantalla de inicio: encabezado con descripción y vehículos como tarjetas en cuadrícula adaptable.
 - Rediseñada la pantalla de inicio de sesión y registro con un panel de marca en pantallas anchas.
-
+- Rediseñados los formularios de gastos y kilometraje: tarjeta más ancha con campos en dos columnas, ícono en el encabezado y unidades dentro de los campos.
 
 ### Removed
 - Removida la sección de arquitectura de datos (Parte 2) de `docs/arquitectura.md`; su contenido se trasladó a `docs/esquema-db.md`.

@@ -49,3 +49,31 @@ export function IconoAuto({ className = 'h-6 w-6' }: Props) {
     </svg>
   )
 }
+
+export function IconoMoneda({ className = 'h-6 w-6' }: Props) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M14.8 9.2c-.4-.8-1.4-1.2-2.8-1.2-1.7 0-2.8.8-2.8 2s1 1.7 2.8 2 2.8.8 2.8 2-1.1 2-2.8 2c-1.4 0-2.4-.4-2.8-1.2M12 6.5V8m0 8v1.5" />
+    </svg>
+  )
+}
+
+export function IconoVelocimetro({ className = 'h-6 w-6' }: Props) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4.5 18a9 9 0 1 1 15 0" />
+      <path d="m12 14 4-5" />
+      <circle cx="12" cy="14" r="1.2" />
+    </svg>
+  )
+}
+
+export function IconoInfo({ className = 'h-4 w-4' }: Props) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5M12 8h.01" />
+    </svg>
+  )
+}

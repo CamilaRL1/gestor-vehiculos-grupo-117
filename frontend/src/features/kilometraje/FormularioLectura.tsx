@@ -5,6 +5,7 @@ import { Alerta } from '../../shared/componentes/Alerta'
 import { Boton } from '../../shared/componentes/Boton'
 import { BotonEnlace } from '../../shared/componentes/BotonEnlace'
 import { Campo } from '../../shared/componentes/Campo'
+import { IconoInfo } from '../../shared/componentes/Iconos'
 import { useAvisos } from '../../shared/mensajes/useAvisos'
 import { fechaDeHoy, formatoFecha, formatoKm } from '../../shared/formato'
 import type { Vehiculo } from '../vehiculos/tipos'
@@ -89,36 +90,45 @@ export function FormularioLectura({ vehiculo, lectura, alGuardar }: Props) {
   }
 
   return (
-    <form onSubmit={alEnviar} noValidate className="space-y-4">
-      <Campo
-        etiqueta="Kilometraje actual del odómetro"
-        nombre="kilometraje"
-        type="number"
-        inputMode="decimal"
-        min="0"
-        step="any"
-        required
-        ayuda={ayuda}
-        value={kilometraje}
-        onChange={(e) => setKilometraje(e.target.value)}
-      />
-      <Campo
-        etiqueta="Fecha de la lectura"
-        nombre="fecha"
-        type="date"
-        max={fechaDeHoy()}
-        required
-        value={fecha}
-        onChange={(e) => setFecha(e.target.value)}
-      />
+    <form onSubmit={alEnviar} noValidate className="space-y-6">
+      {ayuda && (
+        <p className="flex items-start gap-2 rounded-lg bg-suave px-3 py-2.5 text-sm text-texto-medio">
+          <IconoInfo className="mt-0.5 h-4 w-4 shrink-0 text-marca" />
+          {ayuda}
+        </p>
+      )}
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Campo
+          etiqueta="Kilometraje actual del odómetro"
+          nombre="kilometraje"
+          type="number"
+          inputMode="decimal"
+          min="0"
+          step="any"
+          required
+          sufijo="km"
+          value={kilometraje}
+          onChange={(e) => setKilometraje(e.target.value)}
+        />
+        <Campo
+          etiqueta="Fecha de la lectura"
+          nombre="fecha"
+          type="date"
+          max={fechaDeHoy()}
+          required
+          value={fecha}
+          onChange={(e) => setFecha(e.target.value)}
+        />
+      </div>
 
       {error && <Alerta>{error}</Alerta>}
 
-      <div className="flex flex-col gap-3 sm:flex-row-reverse">
-        <Boton type="submit" cargando={enviando} className="sm:flex-1">
+      <div className="flex flex-col gap-3 sm:flex-row-reverse sm:justify-start">
+        <Boton type="submit" cargando={enviando} className="sm:min-w-44">
           {editando ? 'Guardar cambios' : 'Guardar lectura'}
         </Boton>
-        <BotonEnlace to={`/vehiculos/${vehiculo.id}`} variante="secundario" className="sm:flex-1">
+        <BotonEnlace to={`/vehiculos/${vehiculo.id}`} variante="secundario" className="sm:min-w-32">
           Cancelar
         </BotonEnlace>
       </div>

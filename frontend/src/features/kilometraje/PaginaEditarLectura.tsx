@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { NoEncontrada } from '../../app/NoEncontrada'
 import { mensajeDeError } from '../../shared/api/errores'
 import { Alerta } from '../../shared/componentes/Alerta'
+import { IconoVelocimetro } from '../../shared/componentes/Iconos'
 import { PaginaFormulario } from '../../shared/componentes/PaginaFormulario'
 import { ConVehiculo } from '../vehiculos/ConVehiculo'
 import { obtenerLectura } from './api'
@@ -37,7 +38,7 @@ function ContenidoEditarLectura({ lecturaId }: { lecturaId: string }) {
   return (
     <ConVehiculo key={lectura.vehiculo_id} id={lectura.vehiculo_id}>
       {(vehiculo) => (
-        <PaginaFormulario volverA={volver} textoVolver={vehiculo.alias} titulo="Editar lectura" subtitulo={vehiculo.alias}>
+        <PaginaFormulario ancho icono={<IconoVelocimetro />} volverA={volver} textoVolver={vehiculo.alias} titulo="Editar lectura" subtitulo={vehiculo.alias}>
           <FormularioLectura vehiculo={vehiculo} lectura={lectura} alGuardar={() => navigate(volver)} />
         </PaginaFormulario>
       )}
