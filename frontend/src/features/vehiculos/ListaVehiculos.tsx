@@ -51,22 +51,25 @@ export function ListaVehiculos() {
   }
 
   return (
-    <ul className="space-y-3">
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {estado.vehiculos.map((v) => (
-        <li key={v.id}>
+        <li key={v.id} className="min-w-0">
           <Link
             to={`/vehiculos/${v.id}`}
-            className="flex items-center gap-4 rounded-xl border border-borde bg-superficie p-4 shadow-sm transition hover:border-brand/40 hover:shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca"
+            className="group flex h-full flex-col rounded-2xl border border-borde bg-superficie p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-borde-fuerte hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-suave text-marca">
-              <IconoAuto />
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-suave text-marca">
+              <IconoAuto className="h-7 w-7" />
             </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate font-medium text-texto">{v.alias}</span>
-              <span className="block text-sm text-texto-suave">Kilometraje inicial: {formatoKm(v.kilometraje_inicial)}</span>
-            </span>
-            <span aria-hidden="true" className="text-texto-tenue">
-              ›
+            <span className="mt-4 block truncate text-lg font-semibold text-texto">{v.alias}</span>
+            <span className="mt-3 block text-xs text-texto-suave">Kilometraje inicial</span>
+            <span className="block text-xl font-semibold tabular-nums text-texto">{formatoKm(v.kilometraje_inicial)}</span>
+            <span
+              aria-hidden="true"
+              className="mt-5 flex items-center justify-between border-t border-borde-suave pt-3 text-sm font-medium text-marca"
+            >
+              Ver gastos y costo por km
+              <span className="transition group-hover:translate-x-0.5">›</span>
             </span>
           </Link>
         </li>
