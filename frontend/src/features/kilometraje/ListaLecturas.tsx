@@ -80,9 +80,9 @@ export function ListaLecturas({ vehiculoId, alCambiar }: Props) {
 
   return (
     <div className="space-y-3">
-      <ul className="divide-y divide-borde-suave rounded-xl border border-borde bg-superficie shadow-sm">
+      <ul className="divide-y divide-borde-suave overflow-hidden rounded-2xl border border-borde bg-superficie shadow-sm">
         {visibles.map((lectura, posicion) => (
-          <li key={lectura.id} className="p-4">
+          <li key={lectura.id} className="p-4 transition-colors hover:bg-suave/50">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="font-semibold text-texto">{formatoKm(lectura.kilometraje)}</p>
@@ -91,8 +91,8 @@ export function ListaLecturas({ vehiculoId, alCambiar }: Props) {
               {/* La lista viene de la más reciente a la más antigua: la primera es el kilometraje actual */}
               {posicion === 0 && <Insignia tono="ok">Actual</Insignia>}
             </div>
-            <div className="mt-2 flex gap-4 text-sm">
-              <Link to={`/kilometraje/${lectura.id}/editar`} className="inline-flex items-center gap-1.5 font-medium text-marca hover:underline">
+            <div className="-ml-2.5 mt-2 flex gap-1 text-sm">
+              <Link to={`/kilometraje/${lectura.id}/editar`} className="inline-flex min-h-9 items-center gap-1.5 rounded-md px-2.5 font-medium text-marca transition-colors hover:bg-suave">
                 <IconoLapiz />
                 Editar
               </Link>
@@ -100,7 +100,7 @@ export function ListaLecturas({ vehiculoId, alCambiar }: Props) {
                 type="button"
                 onClick={() => void eliminar(lectura)}
                 disabled={eliminando === lectura.id}
-                className="inline-flex items-center gap-1.5 font-medium text-peligro-texto hover:underline disabled:opacity-50"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-md px-2.5 font-medium text-peligro-texto transition-colors hover:bg-peligro-fondo disabled:opacity-50"
               >
                 <IconoEliminar />
                 {eliminando === lectura.id ? 'Eliminando…' : 'Eliminar'}
