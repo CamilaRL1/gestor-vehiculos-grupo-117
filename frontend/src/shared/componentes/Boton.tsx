@@ -16,7 +16,7 @@ export function Boton({ cargando = false, variante = 'primario', disabled, class
     <button
       {...resto}
       disabled={disabled || cargando}
-      className={`inline-flex min-h-12 items-center justify-center rounded-lg px-5 text-base font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-not-allowed disabled:opacity-60 ${estilos} ${className}`}
+      className={`inline-flex min-h-12 items-center justify-center rounded-lg px-5 text-base font-medium transition motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca disabled:cursor-not-allowed disabled:opacity-60 ${estilos} ${className}`}
     >
       {cargando ? 'Un momento…' : children}
     </button>

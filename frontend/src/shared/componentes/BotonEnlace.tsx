@@ -18,7 +18,7 @@ export function BotonEnlace({ to, variante = 'primario', className = '', childre
   return (
     <Link
       to={to}
-      className={`inline-flex min-h-12 items-center justify-center rounded-lg px-5 text-base font-medium transition ${estilos} ${className}`}
+      className={`inline-flex min-h-12 items-center justify-center rounded-lg px-5 text-base font-medium transition motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] hover:shadow-md ${estilos} ${className}`}
     >
       {children}
     </Link>

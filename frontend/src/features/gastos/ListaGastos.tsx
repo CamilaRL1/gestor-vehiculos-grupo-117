@@ -85,19 +85,23 @@ export function ListaGastos({ vehiculoId, alCambiar }: Props) {
 
   return (
     <div className="space-y-3">
-      <ul className="divide-y divide-borde-suave rounded-xl border border-borde bg-superficie shadow-sm">
+      <ul className="divide-y divide-borde-suave overflow-hidden rounded-2xl border border-borde bg-superficie shadow-sm">
         {visibles.map((gasto) => (
-          <li key={gasto.id} className="p-4">
+          <li key={gasto.id} className="p-4 transition-colors hover:bg-suave/50">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="font-medium text-texto">{nombres.get(gasto.categoria_id) ?? 'Sin categoría'}</p>
-                <p className="text-sm text-texto-suave">{formatoFecha(gasto.fecha)}</p>
-                {gasto.descripcion && <p className="mt-1 wrap-break-word text-sm text-texto-medio">{gasto.descripcion}</p>}
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="inline-flex rounded-full bg-suave px-2.5 py-0.5 text-sm font-medium text-texto-medio">
+                    {nombres.get(gasto.categoria_id) ?? 'Sin categoría'}
+                  </span>
+                  <span className="text-sm text-texto-suave">{formatoFecha(gasto.fecha)}</span>
+                </div>
+                {gasto.descripcion && <p className="mt-2 wrap-break-word text-sm text-texto-medio">{gasto.descripcion}</p>}
               </div>
-              <p className="shrink-0 font-semibold text-texto">{formatoMoneda(gasto.monto)}</p>
+              <p className="shrink-0 text-lg font-semibold tabular-nums text-texto">{formatoMoneda(gasto.monto)}</p>
             </div>
-            <div className="mt-2 flex gap-4 text-sm">
-              <Link to={`/gastos/${gasto.id}/editar`} className="inline-flex items-center gap-1.5 font-medium text-marca hover:underline">
+            <div className="-ml-2.5 mt-2 flex gap-1 text-sm">
+              <Link to={`/gastos/${gasto.id}/editar`} className="inline-flex min-h-9 items-center gap-1.5 rounded-md px-2.5 font-medium text-marca transition-colors hover:bg-suave">
                 <IconoLapiz />
                 Editar
               </Link>
@@ -105,7 +109,7 @@ export function ListaGastos({ vehiculoId, alCambiar }: Props) {
                 type="button"
                 onClick={() => void eliminar(gasto)}
                 disabled={eliminando === gasto.id}
-                className="inline-flex items-center gap-1.5 font-medium text-peligro-texto hover:underline disabled:opacity-50"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-md px-2.5 font-medium text-peligro-texto transition-colors hover:bg-peligro-fondo disabled:opacity-50"
               >
                 <IconoEliminar />
                 {eliminando === gasto.id ? 'Eliminando…' : 'Eliminar'}

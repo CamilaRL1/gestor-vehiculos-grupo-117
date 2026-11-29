@@ -50,6 +50,7 @@
 - Reformulada la descripción del Módulo Analítico y de Alertas en `docs/modulos.md` para alinearla con la terminología unificada.
 - Actualizada en `docs/viabilidad.md` la mitigación de latencia de consultas para reflejar los nuevos índices.
 - Reemplazadas las reglas de modo oscuro de index.css por una paleta de colores semánticos definida una sola vez (claro y oscuro), con contraste verificado según WCAG AA. Agregado un estado vacío ilustrado en la lista de vehículos.
+- Rediseñado el detalle del vehículo (encabezado destacado, filas y acciones con resaltado) y agregadas animaciones suaves en los botones, desactivadas si el sistema pide reducir el movimiento.
 - Rediseñada la pantalla de inicio: encabezado con descripción y vehículos como tarjetas en cuadrícula adaptable.
 - Rediseñada la pantalla de inicio de sesión y registro con un panel de marca en pantallas anchas.
 

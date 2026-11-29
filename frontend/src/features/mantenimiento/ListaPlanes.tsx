@@ -75,13 +75,13 @@ export function ListaPlanes({ vehiculoId, alCambiar }: Props) {
 
   return (
     <div className="space-y-3">
-      <ul className="divide-y divide-borde-suave rounded-xl border border-borde bg-superficie shadow-sm">
+      <ul className="divide-y divide-borde-suave overflow-hidden rounded-2xl border border-borde bg-superficie shadow-sm">
         {estado.planes.map((plan) => (
-          <li key={plan.id} className="p-4">
+          <li key={plan.id} className="p-4 transition-colors hover:bg-suave/50">
             <p className="font-medium text-texto">{plan.nombre}</p>
             <p className="text-sm text-texto-suave">Se repite cada {formatoKm(plan.intervalo_km)}</p>
-            <div className="mt-2 flex gap-4 text-sm">
-              <Link to={`/planes/${plan.id}/editar`} className="inline-flex items-center gap-1.5 font-medium text-marca hover:underline">
+            <div className="-ml-2.5 mt-2 flex gap-1 text-sm">
+              <Link to={`/planes/${plan.id}/editar`} className="inline-flex min-h-9 items-center gap-1.5 rounded-md px-2.5 font-medium text-marca transition-colors hover:bg-suave">
                 <IconoLapiz />
                 Editar
               </Link>
@@ -89,7 +89,7 @@ export function ListaPlanes({ vehiculoId, alCambiar }: Props) {
                 type="button"
                 onClick={() => void eliminar(plan)}
                 disabled={eliminando === plan.id}
-                className="inline-flex items-center gap-1.5 font-medium text-peligro-texto hover:underline disabled:opacity-50"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-md px-2.5 font-medium text-peligro-texto transition-colors hover:bg-peligro-fondo disabled:opacity-50"
               >
                 <IconoEliminar />
                 {eliminando === plan.id ? 'Eliminando…' : 'Eliminar'}

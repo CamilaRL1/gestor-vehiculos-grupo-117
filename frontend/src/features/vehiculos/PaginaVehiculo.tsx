@@ -16,7 +16,7 @@ import { listarPlanes } from '../mantenimiento/api'
 import { ListaPlanes } from '../mantenimiento/ListaPlanes'
 import { eliminarVehiculo as eliminarVehiculoEnApi, obtenerVehiculo } from './api'
 import type { Vehiculo } from './tipos'
-import { IconoEliminar, IconoLapiz } from '../../shared/componentes/Iconos'
+import { IconoAuto, IconoEliminar, IconoLapiz } from '../../shared/componentes/Iconos'
 
 type Estado = { tipo: 'cargando' } | { tipo: 'error'; mensaje: string } | { tipo: 'ok'; vehiculo: Vehiculo }
 
@@ -96,17 +96,25 @@ function DetalleVehiculo({ id }: { id: string }) {
       )}
       {estado.tipo === 'ok' && (
         <>
-          <div className="mt-3 flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h1 className="wrap-break-word text-2xl font-semibold text-texto">{estado.vehiculo.alias}</h1>
-              <p className="mt-1 text-sm font-medium text-texto-medio">Kilometraje inicial: {formatoKm(estado.vehiculo.kilometraje_inicial)}</p>
+          <div className="mt-3 flex flex-col gap-4 rounded-2xl border border-hero-borde bg-hero p-5 text-white shadow-sm sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-center gap-4">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10">
+                <IconoAuto className="h-8 w-8" />
+              </span>
+              <div className="min-w-0">
+                <h1 className="wrap-break-word text-2xl font-semibold text-white">{estado.vehiculo.alias}</h1>
+                <p className="mt-1 text-sm text-white/75">Kilometraje inicial: {formatoKm(estado.vehiculo.kilometraje_inicial)}</p>
+              </div>
             </div>
-            <Link to={`/vehiculos/${id}/editar`} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-base font-medium text-marca hover:underline">
+            <Link
+              to={`/vehiculos/${id}/editar`}
+              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 text-base font-medium text-white transition motion-safe:active:scale-[0.98] hover:bg-white/20"
+            >
               <IconoLapiz />
               Editar vehículo
             </Link>
           </div>
-          <div className="mb-5 mt-4 flex flex-wrap gap-3">
+          <div className="mb-6 mt-4 flex flex-wrap gap-3">
             <BotonEnlace to={`/vehiculos/${id}/gastos/nuevo`}>+ Cargar gasto</BotonEnlace>
             <BotonEnlace to={`/vehiculos/${id}/kilometraje/nuevo`} variante="secundario">
               + Cargar kilometraje
@@ -125,7 +133,7 @@ function DetalleVehiculo({ id }: { id: string }) {
             <h2 className="text-xl font-semibold">Planes de mantenimiento</h2>
             <Link
               to={`/vehiculos/${id}/planes/nuevo`}
-              className="inline-flex min-h-12 items-center justify-center rounded-lg px-5 text-base font-medium bg-brand text-white transition hover:bg-brand/90"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg px-5 text-base font-medium bg-brand text-white transition motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] hover:shadow-md hover:bg-brand/90"
             >
               + Agregar plan
             </Link>
@@ -141,7 +149,7 @@ function DetalleVehiculo({ id }: { id: string }) {
               type="button"
               onClick={() => void eliminar(estado.vehiculo)}
               disabled={eliminando}
-              className="mt-3 inline-flex min-h-12 items-center justify-center rounded-lg border border-peligro-borde bg-superficie px-5 text-base font-medium text-peligro-texto transition hover:bg-peligro-chip disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-3 inline-flex min-h-12 items-center justify-center rounded-lg border border-peligro-borde bg-superficie px-5 text-base font-medium text-peligro-texto transition motion-safe:active:scale-[0.98] hover:bg-peligro-chip disabled:cursor-not-allowed disabled:opacity-60"
             >
               <IconoEliminar className="mr-2 h-4 w-4" />
               {eliminando ? 'Preparando…' : 'Eliminar vehículo'}
