@@ -51,6 +51,8 @@
 - Actualizada en `docs/viabilidad.md` la mitigación de latencia de consultas para reflejar los nuevos índices.
 - Reemplazadas las reglas de modo oscuro de index.css por una paleta de colores semánticos definida una sola vez (claro y oscuro), con contraste verificado según WCAG AA. Agregado un estado vacío ilustrado en la lista de vehículos.
 - Rediseñada la pantalla de inicio: encabezado con descripción y vehículos como tarjetas en cuadrícula adaptable.
+- Rediseñada la pantalla de inicio de sesión y registro con un panel de marca en pantallas anchas.
+
 
 ### Removed
 - Removida la sección de arquitectura de datos (Parte 2) de `docs/arquitectura.md`; su contenido se trasladó a `docs/esquema-db.md`.

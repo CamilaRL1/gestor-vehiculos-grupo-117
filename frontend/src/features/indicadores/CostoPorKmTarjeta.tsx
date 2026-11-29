@@ -9,7 +9,7 @@ export function CostoPorKmTarjeta({ datos }: { datos: CostoPorKm }) {
   if (datos.estado === 'ok' && datos.costo_por_km !== null && datos.km_recorridos !== null) {
     contenido = (
       <>
-        <p className="break-words text-4xl font-semibold tabular-nums tracking-tight sm:text-5xl">
+        <p className="wrap-break-word text-4xl font-semibold tabular-nums tracking-tight sm:text-5xl">
           {formatoMoneda(datos.costo_por_km, 2)}
           <span className="text-base font-normal text-white/75"> por km</span>
         </p>
