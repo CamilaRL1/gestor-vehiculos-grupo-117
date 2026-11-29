@@ -39,15 +39,7 @@ export function TarjetaAuth({ titulo, subtitulo, children }: { titulo: string; s
         <div className="w-full max-w-sm">
           <div className="mb-6 flex items-center justify-center gap-2 text-lg font-semibold text-marca lg:hidden">
             <IconoAuto />
-            Gestor de Vehículos
           </div>
           <div className="rounded-2xl border border-borde bg-superficie p-6 shadow-sm">
             <h1 className="text-xl font-semibold text-texto">{titulo}</h1>
-            <p className="mb-5 mt-1 text-sm text-texto-suave">{subtitulo}</p>
-            {children}
-          </div>
-        </div>
-      </main>
-    </div>
-  )
 }
