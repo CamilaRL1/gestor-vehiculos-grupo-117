@@ -84,11 +84,11 @@ function DetalleVehiculo({ id }: { id: string }) {
 
   return (
     <section>
-      <Link to="/" className="inline-flex min-h-12 items-center rounded-lg px-3 text-base font-medium text-brand hover:underline dark:text-blue-300">
+      <Link to="/" className="inline-flex min-h-12 items-center rounded-lg px-3 text-base font-medium text-marca hover:underline">
         ← Mis vehículos
       </Link>
 
-      {estado.tipo === 'cargando' && <p className="mt-4 text-sm text-slate-500">Cargando vehículo…</p>}
+      {estado.tipo === 'cargando' && <p className="mt-4 text-sm text-texto-suave">Cargando vehículo…</p>}
       {estado.tipo === 'error' && (
         <div className="mt-4">
           <Alerta>{estado.mensaje}</Alerta>
@@ -98,10 +98,10 @@ function DetalleVehiculo({ id }: { id: string }) {
         <>
           <div className="mt-3 flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h1 className="wrap-break-word text-2xl font-semibold text-slate-900 dark:text-slate-50">{estado.vehiculo.alias}</h1>
-              <p className="mt-1 text-sm font-medium text-slate-600 dark:text-slate-200">Kilometraje inicial: {formatoKm(estado.vehiculo.kilometraje_inicial)}</p>
+              <h1 className="wrap-break-word text-2xl font-semibold text-texto">{estado.vehiculo.alias}</h1>
+              <p className="mt-1 text-sm font-medium text-texto-medio">Kilometraje inicial: {formatoKm(estado.vehiculo.kilometraje_inicial)}</p>
             </div>
-            <Link to={`/vehiculos/${id}/editar`} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-base font-medium text-brand hover:underline dark:text-blue-300">
+            <Link to={`/vehiculos/${id}/editar`} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-base font-medium text-marca hover:underline">
               <IconoLapiz />
               Editar vehículo
             </Link>
@@ -132,16 +132,16 @@ function DetalleVehiculo({ id }: { id: string }) {
           </div>
           <ListaPlanes vehiculoId={id} alCambiar={alCambiar} />
 
-          <section className="mt-10 rounded-2xl border border-red-200 bg-red-50 p-4 dark:border-red-400/70 dark:bg-slate-900">
-            <h2 className="text-sm font-semibold text-red-800 dark:text-red-300">Zona de peligro</h2>
-            <p className="mt-1 text-sm text-red-700 dark:text-red-200">
+          <section className="mt-10 rounded-2xl border border-peligro-borde bg-peligro-fondo p-4">
+            <h2 className="text-sm font-semibold text-peligro-texto">Zona de peligro</h2>
+            <p className="mt-1 text-sm text-peligro-texto">
               Eliminar el vehículo borra también todos sus gastos, lecturas de kilometraje y planes de mantenimiento.
             </p>
             <button
               type="button"
               onClick={() => void eliminar(estado.vehiculo)}
               disabled={eliminando}
-              className="mt-3 inline-flex min-h-12 items-center justify-center rounded-lg border border-red-300 bg-white px-5 text-base font-medium text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-400 dark:bg-slate-950 dark:text-red-200 dark:hover:bg-red-950"
+              className="mt-3 inline-flex min-h-12 items-center justify-center rounded-lg border border-peligro-borde bg-superficie px-5 text-base font-medium text-peligro-texto transition hover:bg-peligro-chip disabled:cursor-not-allowed disabled:opacity-60"
             >
               <IconoEliminar className="mr-2 h-4 w-4" />
               {eliminando ? 'Preparando…' : 'Eliminar vehículo'}

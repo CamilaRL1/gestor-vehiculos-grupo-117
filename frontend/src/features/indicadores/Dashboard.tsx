@@ -29,7 +29,7 @@ export function Dashboard({ vehiculoId }: { vehiculoId: string }) {
     }
   }, [vehiculoId])
 
-  if (estado.tipo === 'cargando') return <p className="text-sm text-slate-500">Calculando indicadores…</p>
+  if (estado.tipo === 'cargando') return <p className="text-sm text-texto-suave">Calculando indicadores…</p>
   if (estado.tipo === 'error') return <Alerta>{estado.mensaje}</Alerta>
 
   const { resumen } = estado

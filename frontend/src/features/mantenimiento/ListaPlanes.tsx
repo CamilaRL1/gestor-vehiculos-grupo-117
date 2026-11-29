@@ -61,12 +61,12 @@ export function ListaPlanes({ vehiculoId, alCambiar }: Props) {
     }
   }
 
-  if (estado.tipo === 'cargando') return <p className="text-sm text-slate-500">Cargando planes…</p>
+  if (estado.tipo === 'cargando') return <p className="text-sm text-texto-suave">Cargando planes…</p>
   if (estado.tipo === 'error') return <Alerta>{estado.mensaje}</Alerta>
 
   if (estado.planes.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">
+      <div className="rounded-xl border border-dashed border-borde-fuerte bg-superficie p-6 text-center text-sm text-texto-suave">
         Todavía no definiste planes de mantenimiento. Agregá uno (por ejemplo, cambio de aceite cada 10.000 km) para saber cuándo
         toca el próximo.
       </div>
@@ -75,13 +75,13 @@ export function ListaPlanes({ vehiculoId, alCambiar }: Props) {
 
   return (
     <div className="space-y-3">
-      <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white shadow-sm">
+      <ul className="divide-y divide-borde-suave rounded-xl border border-borde bg-superficie shadow-sm">
         {estado.planes.map((plan) => (
           <li key={plan.id} className="p-4">
-            <p className="font-medium text-slate-900">{plan.nombre}</p>
-            <p className="text-sm text-slate-500">Se repite cada {formatoKm(plan.intervalo_km)}</p>
+            <p className="font-medium text-texto">{plan.nombre}</p>
+            <p className="text-sm text-texto-suave">Se repite cada {formatoKm(plan.intervalo_km)}</p>
             <div className="mt-2 flex gap-4 text-sm">
-              <Link to={`/planes/${plan.id}/editar`} className="inline-flex items-center gap-1.5 font-medium text-brand hover:underline">
+              <Link to={`/planes/${plan.id}/editar`} className="inline-flex items-center gap-1.5 font-medium text-marca hover:underline">
                 <IconoLapiz />
                 Editar
               </Link>
@@ -89,7 +89,7 @@ export function ListaPlanes({ vehiculoId, alCambiar }: Props) {
                 type="button"
                 onClick={() => void eliminar(plan)}
                 disabled={eliminando === plan.id}
-                className="inline-flex items-center gap-1.5 font-medium text-red-600 hover:underline disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 font-medium text-peligro-texto hover:underline disabled:opacity-50"
               >
                 <IconoEliminar />
                 {eliminando === plan.id ? 'Eliminando…' : 'Eliminar'}

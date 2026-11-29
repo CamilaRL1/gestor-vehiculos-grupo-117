@@ -29,7 +29,7 @@ function ContenidoEditarPlan({ planId }: { planId: string }) {
     }
   }, [planId])
 
-  if (estado.tipo === 'cargando') return <p className="text-sm text-slate-500">Cargando plan…</p>
+  if (estado.tipo === 'cargando') return <p className="text-sm text-texto-suave">Cargando plan…</p>
   if (estado.tipo === 'error') return <Alerta>{estado.mensaje}</Alerta>
 
   const { plan } = estado

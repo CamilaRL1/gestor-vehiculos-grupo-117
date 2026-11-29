@@ -13,7 +13,7 @@ export function BotonEnlace({ to, variante = 'primario', className = '', childre
   const estilos =
     variante === 'primario'
       ? 'bg-brand text-white hover:bg-brand/90'
-      : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+      : 'border border-borde-fuerte bg-superficie text-texto-medio hover:bg-fondo'
 
   return (
     <Link

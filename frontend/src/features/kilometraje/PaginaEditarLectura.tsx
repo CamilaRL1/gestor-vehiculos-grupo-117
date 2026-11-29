@@ -29,7 +29,7 @@ function ContenidoEditarLectura({ lecturaId }: { lecturaId: string }) {
     }
   }, [lecturaId])
 
-  if (estado.tipo === 'cargando') return <p className="text-sm text-slate-500">Cargando lectura…</p>
+  if (estado.tipo === 'cargando') return <p className="text-sm text-texto-suave">Cargando lectura…</p>
   if (estado.tipo === 'error') return <Alerta>{estado.mensaje}</Alerta>
 
   const { lectura } = estado

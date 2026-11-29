@@ -55,7 +55,7 @@ export function FormularioGasto({ vehiculo, gasto, alGuardar }: Props) {
     }
   }, [vehiculo.id])
 
-  if (estado.tipo === 'cargando') return <p className="text-sm text-slate-500">Cargando…</p>
+  if (estado.tipo === 'cargando') return <p className="text-sm text-texto-suave">Cargando…</p>
   if (estado.tipo === 'error') return <Alerta>{estado.mensaje}</Alerta>
 
   return (

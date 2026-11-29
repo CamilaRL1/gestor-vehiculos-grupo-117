@@ -44,8 +44,6 @@
 - `vehiculos.intervalo_mantenimiento_km` se reemplaza por `planes_mantenimiento` (varios planes por vehículo); `gastos` incorpora `plan_mantenimiento_id` y `kilometraje` opcionales.
 - Agregada la restricción `UNIQUE (usuario_id, alias)` en `vehiculos`.
 - Índices de `gastos` rediseñados: se eliminan `idx_gastos_vehiculo_id`, `idx_gastos_fecha` e `idx_gastos_categoria` (redundantes o de baja selectividad) y se incorporan `idx_gastos_vehiculo_fecha` e `idx_gastos_plan_km`.
-- Actualizada en `docs/viabilidad.md` la mitigación de latencia de consultas para reflejar los nuevos índices.
-- Mejorado el diseño del frontend: tarjetas de indicadores con jerarquía visual, tarjeta destacada para el costo por kilómetro, ícono de marca, encabezado fijo y lista de vehículos con ícono.
 
 ### Changed
 - Reorganizada la documentación de arquitectura y datos: `docs/arquitectura.md` cubre la arquitectura de la aplicación y `docs/esquema-db.md` el esquema de base de datos, para que cada documento tenga una única responsabilidad.
