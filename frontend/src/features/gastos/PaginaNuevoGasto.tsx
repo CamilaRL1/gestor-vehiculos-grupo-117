@@ -1,5 +1,6 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { NoEncontrada } from '../../app/NoEncontrada'
+import { IconoMoneda } from '../../shared/componentes/Iconos'
 import { PaginaFormulario } from '../../shared/componentes/PaginaFormulario'
 import { ConVehiculo } from '../vehiculos/ConVehiculo'
 import { FormularioGasto } from './FormularioGasto'
@@ -11,7 +12,7 @@ function ContenidoNuevoGasto({ id }: { id: string }) {
   return (
     <ConVehiculo id={id}>
       {(vehiculo) => (
-        <PaginaFormulario volverA={volver} textoVolver={vehiculo.alias} titulo="Cargar gasto" subtitulo={vehiculo.alias}>
+        <PaginaFormulario ancho icono={<IconoMoneda />} volverA={volver} textoVolver={vehiculo.alias} titulo="Cargar gasto" subtitulo={vehiculo.alias}>
           <FormularioGasto vehiculo={vehiculo} alGuardar={() => navigate(volver)} />
         </PaginaFormulario>
       )}

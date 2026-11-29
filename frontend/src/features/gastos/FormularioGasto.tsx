@@ -147,88 +147,101 @@ function CamposGasto({ vehiculo, gasto, categorias, planes, alGuardar }: PropsCa
   }
 
   return (
-    <form onSubmit={alEnviar} noValidate className="space-y-4">
-      <Selector etiqueta="Categoría" nombre="categoria" required value={categoriaId} onChange={(e) => alCambiarCategoria(e.target.value)}>
-        <option value="">Elegí una categoría</option>
-        {disponibles.map((c) => (
-          <option key={c.id} value={c.id}>
-            {c.nombre}
-          </option>
-        ))}
-      </Selector>
+    <form onSubmit={alEnviar} noValidate className="space-y-6">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="sm:col-span-2">
+          <Selector etiqueta="Categoría" nombre="categoria" required value={categoriaId} onChange={(e) => alCambiarCategoria(e.target.value)}>
+            <option value="">Elegí una categoría</option>
+            {disponibles.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.nombre}
+              </option>
+            ))}
+          </Selector>
+        </div>
 
-      <Campo
-        etiqueta="Monto ($)"
-        nombre="monto"
-        type="number"
-        inputMode="decimal"
-        min="0"
-        step="0.01"
-        required
-        value={monto}
-        onChange={(e) => setMonto(e.target.value)}
-      />
+        <Campo
+          etiqueta="Monto ($)"
+          nombre="monto"
+          type="number"
+          inputMode="decimal"
+          min="0"
+          step="0.01"
+          required
+          prefijo="$"
+          value={monto}
+          onChange={(e) => setMonto(e.target.value)}
+        />
 
-      <Campo
-        etiqueta="Fecha"
-        nombre="fecha"
-        type="date"
-        max={fechaDeHoy()}
-        required
-        value={fecha}
-        onChange={(e) => setFecha(e.target.value)}
-      />
+        <Campo
+          etiqueta="Fecha"
+          nombre="fecha"
+          type="date"
+          max={fechaDeHoy()}
+          required
+          value={fecha}
+          onChange={(e) => setFecha(e.target.value)}
+        />
 
-      {esMantenimiento && (
-        <Selector
-          etiqueta="Plan de mantenimiento (opcional)"
-          nombre="plan"
-          value={planId}
-          onChange={(e) => setPlanId(e.target.value)}
-          ayuda={
-            planes.length === 0
-              ? 'Todavía no definiste planes de mantenimiento para este vehículo.'
-              : 'Si este gasto cumple un plan, se usa para estimar cuándo toca el próximo.'
-          }
-        >
-          <option value="">Ninguno</option>
-          {planes.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.nombre}
-            </option>
-          ))}
-        </Selector>
-      )}
+        {esMantenimiento && (
+          <div className="sm:col-span-2">
+            <Selector
+              etiqueta="Plan de mantenimiento (opcional)"
+              nombre="plan"
+              value={planId}
+              onChange={(e) => setPlanId(e.target.value)}
+              ayuda={
+                planes.length === 0
+                  ? 'Todavía no definiste planes de mantenimiento para este vehículo.'
+                  : 'Si este gasto cumple un plan, se usa para estimar cuándo toca el próximo.'
+              }
+            >
+              <option value="">Ninguno</option>
+              {planes.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.nombre}
+                </option>
+              ))}
+            </Selector>
+          </div>
+        )}
+      </div>
 
-      <Campo
-        etiqueta={planId === '' ? 'Kilometraje (opcional)' : 'Kilometraje'}
-        nombre="kilometraje"
-        type="number"
-        inputMode="decimal"
-        min="0"
-        step="any"
-        required={planId !== ''}
-        ayuda={planId === '' ? undefined : 'Obligatorio para registrar a qué kilometraje hiciste este mantenimiento.'}
-        value={kilometraje}
-        onChange={(e) => setKilometraje(e.target.value)}
-      />
+      <div className="border-t border-borde-suave pt-5">
+        <p className="mb-4 text-sm font-semibold text-texto">Información adicional</p>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Campo
+            etiqueta={planId === '' ? 'Kilometraje (opcional)' : 'Kilometraje'}
+            nombre="kilometraje"
+            type="number"
+            inputMode="decimal"
+            min="0"
+            step="any"
+            required={planId !== ''}
+            sufijo="km"
+            ayuda={planId === '' ? undefined : 'Obligatorio para registrar a qué kilometraje hiciste este mantenimiento.'}
+            value={kilometraje}
+            onChange={(e) => setKilometraje(e.target.value)}
+          />
 
-      <Campo
-        etiqueta="Detalle (opcional)"
-        nombre="descripcion"
-        maxLength={500}
-        placeholder="Ej.: Carga completa en YPF"
-        value={descripcion}
-        onChange={(e) => setDescripcion(e.target.value)}
-      />
+          <Campo
+            etiqueta="Detalle (opcional)"
+            nombre="descripcion"
+            maxLength={500}
+            placeholder="Ej.: Carga completa en YPF"
+            value={descripcion}
+            onChange={(e) => setDescripcion(e.target.value)}
+          />
+        </div>
+      </div>
 
       {error && <Alerta>{error}</Alerta>}
 
-      <div className="flex flex-col gap-3 sm:flex-row-reverse">
-        <Boton type="submit" cargando={enviando} className="sm:flex-1">
+      <div className="flex flex-col gap-3 sm:flex-row-reverse sm:justify-start">
+        <Boton type="submit" cargando={enviando} className="sm:min-w-44">
           {gasto ? 'Guardar cambios' : 'Guardar gasto'}
         </Boton>
-        <BotonEnlace to={volver} variante="secundario" className="sm:flex-1">
+        <BotonEnlace to={volver} variante="secundario" className="sm:min-w-32">
           Cancelar
         </BotonEnlace>
       </div>
